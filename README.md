@@ -96,7 +96,9 @@ All sources were read on 29 November 2026 from the EU Publications Office, the D
 ## Licence and credit
 Data and compilation: CC BY 4.0 (`LICENSE-DATA`). Code in `cbam_egypt/`, `scripts/` and `tests/`: MIT (`LICENSE`). Cite as: Omar Hamdy, "CBAM product codes and EU default values for Egypt, with 2025 EU imports from Egypt", version 2026-11-29, Zenodo, https://doi.org/10.5281/zenodo.23898571. Web version of the lines with the most trade: omarhamdy.com/guides/cbam-egypt-exporters/codes/ (it may lag behind this version). Underlying EU and Eurostat data follow their own reuse terms (Commission Decision 2011/833/EU; Eurostat copyright notice).
 
-Compiled by Omar Hamdy (ORCID 0009-0007-6613-8968), omarhamdy.com. Generative AI (Anthropic's Claude models) read the legal sources, wrote the code, drafted the text and ran the checks; the data note states who did what and how the figures are checked.
+Compiled by Omar Hamdy (ORCID 0009-0007-6613-8968), omarhamdy.com.
+
+**Use of AI tools.** The author used Anthropic's Claude (Fable 5.2 and other Claude models, Claude app, 2026) to read the legal texts, the Commission's workbooks and the trade data, write all the code, draft all the text, edit the language and run the checks, among them a second, independent implementation and a fact check. The author chose the area of work, approved the scope and set the rules on sources and checks. He read the whole note and every change made to it, read parts of the code, and checked a sample by hand against the Official Journal, the Commission's price page and Eurostat: about thirty values, one equation and one recital. The public repository holds `scripts/validate.py`, which checks every figure taken from the sources against them and recomputes every derived figure, and `scripts/plant_faults.py`, which plants 27 wrong figures to test that script; all 27 are caught. Anyone can run both scripts. The author is responsible for the content.
 
 The views expressed are the author's own and do not represent any institution.
 
