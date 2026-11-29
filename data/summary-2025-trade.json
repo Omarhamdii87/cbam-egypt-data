@@ -1,0 +1,488 @@
+{
+ "what": "Certificates the EU importers of Egyptian CBAM goods would surrender if 2025 volumes repeated and every tonne were declared on default values. A ceiling per tonne under the rules in force, not a forecast: no 50-tonne exemption, no actual emissions, no change in volumes.",
+ "version": "2026-11-29",
+ "comext_dataset_updated": "2026-11-13T11:00:00+0100",
+ "trade_year": 2025,
+ "cn8_goods_assigned_to_one_default_line": {
+  "count": 231,
+  "imports_eur": 2729617541,
+  "imports_tonnes": 5205596
+ },
+ "certificates": {
+  "2026": 5725858,
+  "2027": 6359209,
+  "2028": 7161627,
+  "2029": 7798139,
+  "2030": 9122082,
+  "2031": 9758594,
+  "2032": 10395105,
+  "2033": 11031616,
+  "2034": 11744509
+ },
+ "certificates_from_markup": {
+  "2026": 556213,
+  "2027": 1061133,
+  "2028": 1566053,
+  "2029": 1566053,
+  "2030": 1566053,
+  "2031": 1566053,
+  "2032": 1566053,
+  "2033": 1566053,
+  "2034": 1566053
+ },
+ "by_sector": {
+  "Aluminium": {
+   "cn8_goods": 40,
+   "imports_eur": 615340074,
+   "imports_tonnes": 231344,
+   "certificates": {
+    "2026": 314784,
+    "2027": 381536,
+    "2028": 456678,
+    "2029": 498627,
+    "2030": 585881,
+    "2031": 627830,
+    "2032": 669779,
+    "2033": 711728,
+    "2034": 758711
+   },
+   "certificates_from_markup": {
+    "2026": 58362,
+    "2027": 116725,
+    "2028": 175087,
+    "2029": 175087,
+    "2030": 175087,
+    "2031": 175087,
+    "2032": 175087,
+    "2033": 175087,
+    "2034": 175087
+   }
+  },
+  "Cement": {
+   "cn8_goods": 3,
+   "imports_eur": 31873896,
+   "imports_tonnes": 296809,
+   "certificates": {
+    "2026": 216270,
+    "2027": 261808,
+    "2028": 313039,
+    "2029": 341504,
+    "2030": 400711,
+    "2031": 429175,
+    "2032": 457640,
+    "2033": 486105,
+    "2034": 517985
+   },
+   "certificates_from_markup": {
+    "2026": 39845,
+    "2027": 79690,
+    "2028": 119535,
+    "2029": 119535,
+    "2030": 119535,
+    "2031": 119535,
+    "2032": 119535,
+    "2033": 119535,
+    "2034": 119535
+   }
+  },
+  "Fertilisers": {
+   "cn8_goods": 19,
+   "imports_eur": 1525029333,
+   "imports_tonnes": 3764309,
+   "certificates": {
+    "2026": 2019255,
+    "2027": 2100314,
+    "2028": 2262431,
+    "2029": 2667725,
+    "2030": 3510737,
+    "2031": 3916031,
+    "2032": 4321325,
+    "2033": 4726619,
+    "2034": 5180548
+   },
+   "certificates_from_markup": {
+    "2026": 51293,
+    "2027": 51293,
+    "2028": 51293,
+    "2029": 51293,
+    "2030": 51293,
+    "2031": 51293,
+    "2032": 51293,
+    "2033": 51293,
+    "2034": 51293
+   }
+  },
+  "Iron and steel": {
+   "cn8_goods": 169,
+   "imports_eur": 557374238,
+   "imports_tonnes": 913134,
+   "certificates": {
+    "2026": 3175549,
+    "2027": 3615551,
+    "2028": 4129479,
+    "2029": 4290282,
+    "2030": 4624754,
+    "2031": 4785558,
+    "2032": 4946361,
+    "2033": 5107165,
+    "2034": 5287265
+   },
+   "certificates_from_markup": {
+    "2026": 406713,
+    "2027": 813425,
+    "2028": 1220138,
+    "2029": 1220138,
+    "2030": 1220138,
+    "2031": 1220138,
+    "2032": 1220138,
+    "2033": 1220138,
+    "2034": 1220138
+   }
+  }
+ },
+ "cn8_goods_split_only_at_taric_level": [
+  {
+   "cn8": "2507 00 80",
+   "comext_label": "Kaolinic clays (other than kaolin)",
+   "imports_eur": 818603,
+   "imports_tonnes": 4052,
+   "taric_lines": [
+    "2507 00 80 80"
+   ],
+   "taric_lines_cover_the_whole_cn8": false,
+   "certificates_min": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0,
+    "2029": 0,
+    "2030": 0,
+    "2031": 0,
+    "2032": 0,
+    "2033": 0,
+    "2034": 0
+   },
+   "certificates_max": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0,
+    "2029": 0,
+    "2030": 85,
+    "2031": 422,
+    "2032": 760,
+    "2033": 1097,
+    "2034": 1475
+   }
+  },
+  {
+   "cn8": "2523 10 00",
+   "comext_label": "Cement clinkers",
+   "imports_eur": 58352975,
+   "imports_tonnes": 1350005,
+   "taric_lines": [
+    "2523 10 00 10",
+    "2523 10 00 90"
+   ],
+   "taric_lines_cover_the_whole_cn8": true,
+   "certificates_min": {
+    "2026": 844394,
+    "2027": 1052936,
+    "2028": 1290470,
+    "2029": 1435427,
+    "2030": 1736937,
+    "2031": 1878208,
+    "2032": 1990596,
+    "2033": 2102984,
+    "2034": 2228858
+   },
+   "certificates_max": {
+    "2026": 1009331,
+    "2027": 1203259,
+    "2028": 1419665,
+    "2029": 1532053,
+    "2030": 1765820,
+    "2031": 1881893,
+    "2032": 2026850,
+    "2033": 2171807,
+    "2034": 2334159
+   }
+  },
+  {
+   "cn8": "2523 90 00",
+   "comext_label": "Cement, whether or not coloured (excl. portland cement and aluminous cement)",
+   "imports_eur": 21140,
+   "imports_tonnes": 29,
+   "taric_lines": [
+    "2523 90 00 10",
+    "2523 90 00 90"
+   ],
+   "taric_lines_cover_the_whole_cn8": true,
+   "certificates_min": {
+    "2026": 20,
+    "2027": 24,
+    "2028": 29,
+    "2029": 31,
+    "2030": 36,
+    "2031": 39,
+    "2032": 41,
+    "2033": 43,
+    "2034": 46
+   },
+   "certificates_max": {
+    "2026": 22,
+    "2027": 27,
+    "2028": 32,
+    "2029": 35,
+    "2030": 41,
+    "2031": 44,
+    "2032": 47,
+    "2033": 51,
+    "2034": 54
+   }
+  }
+ ],
+ "total_range_with_taric_goods": {
+  "2026": {
+   "min": 6570273,
+   "max": 6735211
+  },
+  "2027": {
+   "min": 7412170,
+   "max": 7562495
+  },
+  "2028": {
+   "min": 8452126,
+   "max": 8581324
+  },
+  "2029": {
+   "min": 9233597,
+   "max": 9330227
+  },
+  "2030": {
+   "min": 10859055,
+   "max": 10888029
+  },
+  "2031": {
+   "min": 11636841,
+   "max": 11640954
+  },
+  "2032": {
+   "min": 12385742,
+   "max": 12422762
+  },
+  "2033": {
+   "min": 13134643,
+   "max": 13204571
+  },
+  "2034": {
+   "min": 13973413,
+   "max": 14080196
+  }
+ },
+ "all_cn8_goods_with_imports": {
+  "count": 234,
+  "imports_eur": 2788810259,
+  "imports_tonnes": 6559681
+ },
+ "certificate_prices_2026_eur": {
+  "Q1": 75.36,
+  "Q2": 75.28,
+  "Q3": 82.32
+ },
+ "top_cn8_goods_by_2026_certificates": [
+  {
+   "cn8": "3102 10 19",
+   "default_line": "3102 10 19",
+   "default_table_used": "Egypt",
+   "default_total_tco2e_per_t": 1.39,
+   "benchmark_b_2026_27": 0.902,
+   "certificates_per_t_2026": 0.52445,
+   "imports_tonnes": 2817698,
+   "imports_eur": 1126959379,
+   "certificates_2026": 1477742,
+   "eur_per_t_2026_at_Q3_price": 43.17,
+   "import_unit_value_eur_per_t": 400.0
+  },
+  {
+   "cn8": "7228 30 69",
+   "default_line": "7228 30",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 5.4,
+   "benchmark_b_2026_27": 1.613,
+   "certificates_per_t_2026": 4.367325,
+   "imports_tonnes": 263946,
+   "imports_eur": 134067579,
+   "certificates_2026": 1152736,
+   "eur_per_t_2026_at_Q3_price": 359.52,
+   "import_unit_value_eur_per_t": 508.0
+  },
+  {
+   "cn8": "7214 20 00",
+   "default_line": "7214 20 00",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 3.996,
+   "benchmark_b_2026_27": 1.364,
+   "certificates_per_t_2026": 3.0657,
+   "imports_tonnes": 210580,
+   "imports_eur": 111372538,
+   "certificates_2026": 645576,
+   "eur_per_t_2026_at_Q3_price": 252.37,
+   "import_unit_value_eur_per_t": 529.0
+  },
+  {
+   "cn8": "7210 49 00",
+   "default_line": "7210",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 4.101,
+   "benchmark_b_2026_27": 1.491,
+   "certificates_per_t_2026": 3.057375,
+   "imports_tonnes": 72513,
+   "imports_eur": 49692100,
+   "certificates_2026": 221701,
+   "eur_per_t_2026_at_Q3_price": 251.68,
+   "import_unit_value_eur_per_t": 685.0
+  },
+  {
+   "cn8": "3102 40 10",
+   "default_line": "3102 40 10",
+   "default_table_used": "Egypt",
+   "default_total_tco2e_per_t": 2.05,
+   "benchmark_b_2026_27": 0.688,
+   "certificates_per_t_2026": 1.3997,
+   "imports_tonnes": 99070,
+   "imports_eur": 28843502,
+   "certificates_2026": 138669,
+   "eur_per_t_2026_at_Q3_price": 115.22,
+   "import_unit_value_eur_per_t": 291.0
+  },
+  {
+   "cn8": "7208 27 00",
+   "default_line": "7208",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 4.049,
+   "benchmark_b_2026_27": 1.37,
+   "certificates_per_t_2026": 3.11815,
+   "imports_tonnes": 42764,
+   "imports_eur": 27076933,
+   "certificates_2026": 133345,
+   "eur_per_t_2026_at_Q3_price": 256.69,
+   "import_unit_value_eur_per_t": 633.0
+  },
+  {
+   "cn8": "7208 39 00",
+   "default_line": "7208",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 4.049,
+   "benchmark_b_2026_27": 1.37,
+   "certificates_per_t_2026": 3.11815,
+   "imports_tonnes": 42431,
+   "imports_eur": 23075811,
+   "certificates_2026": 132307,
+   "eur_per_t_2026_at_Q3_price": 256.69,
+   "import_unit_value_eur_per_t": 544.0
+  },
+  {
+   "cn8": "2523 29 00",
+   "default_line": "2523 29 00",
+   "default_table_used": "Egypt",
+   "default_total_tco2e_per_t": 1.29,
+   "benchmark_b_2026_27": 0.666,
+   "certificates_per_t_2026": 0.76965,
+   "imports_tonnes": 141148,
+   "imports_eur": 12246155,
+   "certificates_2026": 108634,
+   "eur_per_t_2026_at_Q3_price": 63.36,
+   "import_unit_value_eur_per_t": 87.0
+  },
+  {
+   "cn8": "2523 21 00",
+   "default_line": "2523 21 00",
+   "default_table_used": "Egypt",
+   "default_total_tco2e_per_t": 1.39,
+   "benchmark_b_2026_27": 0.859,
+   "certificates_per_t_2026": 0.691475,
+   "imports_tonnes": 155662,
+   "imports_eur": 19627665,
+   "certificates_2026": 107636,
+   "eur_per_t_2026_at_Q3_price": 56.92,
+   "import_unit_value_eur_per_t": 126.0
+  },
+  {
+   "cn8": "7213 91 49",
+   "default_line": "7213",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 3.996,
+   "benchmark_b_2026_27": 1.364,
+   "certificates_per_t_2026": 3.0657,
+   "imports_tonnes": 32520,
+   "imports_eur": 17006219,
+   "certificates_2026": 99696,
+   "eur_per_t_2026_at_Q3_price": 252.37,
+   "import_unit_value_eur_per_t": 523.0
+  },
+  {
+   "cn8": "7208 37 00",
+   "default_line": "7208",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 4.049,
+   "benchmark_b_2026_27": 1.37,
+   "certificates_per_t_2026": 3.11815,
+   "imports_tonnes": 30622,
+   "imports_eur": 17396511,
+   "certificates_2026": 95485,
+   "eur_per_t_2026_at_Q3_price": 256.69,
+   "import_unit_value_eur_per_t": 568.0
+  },
+  {
+   "cn8": "7208 38 00",
+   "default_line": "7208",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 4.049,
+   "benchmark_b_2026_27": 1.37,
+   "certificates_per_t_2026": 3.11815,
+   "imports_tonnes": 29800,
+   "imports_eur": 16322505,
+   "certificates_2026": 92920,
+   "eur_per_t_2026_at_Q3_price": 256.69,
+   "import_unit_value_eur_per_t": 548.0
+  },
+  {
+   "cn8": "7209 17 90",
+   "default_line": "7209",
+   "default_table_used": "Other countries and territories",
+   "default_total_tco2e_per_t": 4.101,
+   "benchmark_b_2026_27": 1.458,
+   "certificates_per_t_2026": 3.08955,
+   "imports_tonnes": 28811,
+   "imports_eur": 17380941,
+   "certificates_2026": 89013,
+   "eur_per_t_2026_at_Q3_price": 254.33,
+   "import_unit_value_eur_per_t": 603.0
+  },
+  {
+   "cn8": "7606 11 99",
+   "default_line": "7606",
+   "default_table_used": "Egypt",
+   "default_total_tco2e_per_t": 3.624,
+   "benchmark_b_2026_27": 1.485,
+   "certificates_per_t_2026": 2.538525,
+   "imports_tonnes": 34323,
+   "imports_eur": 92145330,
+   "certificates_2026": 87130,
+   "eur_per_t_2026_at_Q3_price": 208.97,
+   "import_unit_value_eur_per_t": 2685.0
+  },
+  {
+   "cn8": "2814 10 00",
+   "default_line": "2814 10 00",
+   "default_table_used": "Egypt",
+   "default_total_tco2e_per_t": 2.05,
+   "benchmark_b_2026_27": 1.522,
+   "certificates_per_t_2026": 0.58655,
+   "imports_tonnes": 146852,
+   "imports_eur": 65684981,
+   "certificates_2026": 86136,
+   "eur_per_t_2026_at_Q3_price": 48.28,
+   "import_unit_value_eur_per_t": 447.0
+  }
+ ]
+}

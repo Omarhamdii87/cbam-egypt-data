@@ -9,7 +9,8 @@ default      total default value, tCO2e per tonne: Implementing Regulation (EU) 
 mark-up      10% in 2026, 20% in 2027, 30% from 2028 for cement, iron and steel, aluminium and hydrogen;
              1% every year for fertilisers (2026/1740, Annex I).
 benchmark_B  CBAM benchmark, Column B (used with default values), Implementing Regulation (EU) 2025/2620, Official Journal
-             copy of 22 December 2025 (no amendment found as of 3 November 2026). The EU has set no values after 2030, so
+             copy of 22 December 2025 (no amending act found on 29 November 2026; recital 10 foresees updated benchmarks for goods
+             imported from 1 January 2027, and basis(year) says how firm each year is). The EU has set no values after 2030, so
              the latest published one is carried forward (the 2028-30 figure where given, else 2026-27), as on the site.
 CBAM factor  Directive 2003/87/EC, Article 10a(1a); cross-sectoral correction factor 100% (Decision (EU) 2026/1862), 1 after 2030.
 
@@ -18,7 +19,7 @@ deducted. Illustrative arithmetic on public figures, not legal or tax advice for
 """
 import csv, json, os
 
-__version__ = "2026.11.21"
+__version__ = "2026.11.29"
 
 CBAM_FACTOR = {2026: 0.975, 2027: 0.95, 2028: 0.90, 2029: 0.775, 2030: 0.515,
                2031: 0.39, 2032: 0.265, 2033: 0.14, 2034: 0.0}
@@ -158,3 +159,108 @@ def for_code(cn_code, tonnes, year, rows=None):
     b = BENCHMARK_B[cn_code]
     b = benchmark_for(b, BENCHMARK_B_2028.get(cn_code), year)
     return certificates(tonnes, c["default_values"]["total_tco2e_per_t"], b, year, c["sector"])
+
+
+# --- Added 29 Nov 2026: the whole Column B table, so every line and every CN8 good gets its benchmark ----------------
+# Source: Implementing Regulation (EU) 2025/2620, Annex, point 5.3, as printed in the Official Journal of 22.12.2025
+# (data/cbam-benchmarks-ir-2025-2620.csv, checked row by row against the Commission's own workbook). Selection follows
+# Annex point 5.1 and the route notes at the head of Annex I to Implementing Regulation (EU) 2025/2621 as replaced by
+# Implementing Regulation (EU) 2026/1740.
+import re as _re
+
+BENCHMARK_TABLE = os.path.join(os.path.dirname(DATA), "cbam-benchmarks-ir-2025-2620.csv")
+# Cross-sectoral correction factor: 100% for each year 2026 to 2030 (Implementing Decision (EU) 2026/1862, Article 1).
+CSCF = {2026: 1.0, 2027: 1.0, 2028: 1.0, 2029: 1.0, 2030: 1.0}
+
+
+def basis(year):
+    """How firm the benchmark side of the formula is for an import year.
+
+    2026: the benchmarks of 2025/2620 apply. 2027 to 2030: the same table is in force, but recital 10 of 2025/2620
+    foresees updated benchmarks for goods imported from 1 January 2027, and none had been published on 29 Nov 2026.
+    2031 to 2034: no benchmark and no correction factor is set, so the latest figures are carried forward."""
+    if year not in CBAM_FACTOR:
+        raise ValueError("year must be 2026 to 2034")
+    if year == 2026:
+        return "in force"
+    return "in force, update foreseen" if year <= 2030 else "carried forward"
+
+
+def _parse_cell(raw):
+    """'1.613 (F)(1); 0.788 (G)(1)' -> [(1.613, {'F'}, {1}), (0.788, {'G'}, {1})]"""
+    out = []
+    for part in [x.strip() for x in (raw or "").split(";") if x.strip()]:
+        m = _re.match(r"^([0-9]+(?:\.[0-9]+)?)\s*((?:\([A-Z0-9]\))*)$", part)
+        if not m:
+            raise ValueError("cannot read benchmark cell: %r" % part)
+        tags = _re.findall(r"\(([A-Z0-9])\)", m.group(2))
+        out.append((float(m.group(1)), {t for t in tags if t.isalpha()}, {int(t) for t in tags if t.isdigit()}))
+    return out
+
+
+def load_benchmarks(path=BENCHMARK_TABLE):
+    """The Column B table keyed by the eight CN digits."""
+    with open(path, encoding="utf-8", newline="") as fh:
+        return {_re.sub(r"\D", "", r["cn8"]): {"cn8": r["cn8"], "description": r["description"],
+                                              "a": _parse_cell(r["column_a_bmg_star"]), "b": _parse_cell(r["column_b_bmg"])}
+                for r in csv.DictReader(fh)}
+
+
+def select_benchmark(values, routes, year):
+    """Pick the Column B figure for a default line's route letters and an import year. Returns (figure, rule).
+
+    Period: indicator (1) is for production years 2026-27 and (2) for 2028-30; a figure without one holds for both, and
+    the 2028-30 figure is carried forward after 2030. Route: a lone figure without a route letter does not depend on the
+    route; otherwise the figure tagged with the default line's route is used, and where several alloy grades match, the
+    highest (Annex point 5.1)."""
+    period = 1 if year <= 2027 else 2
+    v = [x for x in values if not x[2] or period in x[2]]
+    if not v:
+        return None, "no figure for the period"
+    if len(v) == 1 and not v[0][1]:
+        return v[0][0], "one figure, independent of route"
+    tagged = [x for x in v if x[1]]
+    if not tagged:
+        return max(x[0] for x in v), "several figures without a route: highest"
+    hit = [x for x in tagged if x[1] & set(routes)]
+    if not hit:
+        return None, "no figure for route " + "/".join(sorted(routes)) if routes else "route-specific row, no route on the default line"
+    letters = sorted(set().union(*[x[1] & set(routes) for x in hit]))
+    return max(x[0] for x in hit), "route " + "/".join(letters) + (" (highest of several grades)" if len(hit) > 1 else "")
+
+
+def routes_of(route_code):
+    """'(C)/(F)' -> {'C', 'F'}"""
+    return set(_re.findall(r"\(([A-Z])\)", route_code or ""))
+
+
+def benchmark_b(cn8, route_code, year, table=None):
+    """Column B benchmark for one CN8 good, the default line's route indicator and an import year: (figure, rule)."""
+    table = table or load_benchmarks()
+    row = table.get(_re.sub(r"\D", "", cn8)[:8])
+    if row is None:
+        return None, "no benchmark row"
+    return select_benchmark(row["b"], routes_of(route_code), year)
+
+
+def line_for(cn8, rows=None):
+    """The default line that covers a CN8 good: the longest line code (eight digits or fewer) that the good's code starts with."""
+    rows = rows or load()
+    digits = _re.sub(r"\D", "", cn8)[:8]
+    best = None
+    for c in rows.values():
+        d = c["code_digits"]
+        if len(d) <= 8 and digits.startswith(d) and (best is None or len(d) > len(best["code_digits"])):
+            best = c
+    return best
+
+
+def for_cn8(cn8, tonnes, year, rows=None, table=None):
+    """Certificates on the default value for any CN8 good covered by the tables (not only the 59 lines of BENCHMARK_B)."""
+    line = line_for(cn8, rows)
+    if line is None:
+        raise KeyError("no default line covers %s" % cn8)
+    b, rule = benchmark_b(cn8, (line.get("production_route") or {}).get("code"), year, table)
+    if b is None:
+        raise ValueError("no Column B benchmark for %s: %s" % (cn8, rule))
+    return certificates(tonnes, line["default_values"]["total_tco2e_per_t"], b, year, line["sector"])
