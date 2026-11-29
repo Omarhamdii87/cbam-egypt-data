@@ -17,6 +17,8 @@ celex 32023R0956 r0956   # Regulation (EU) 2023/956: the CBAM regulation
 # The Commission's own workbooks, published for information on the DG TAXUD page "CBAM legislation and guidance"
 curl -sSL "https://taxation-customs.ec.europa.eu/document/download/1c05d211-80cb-4aaa-8ef0-e08005a95d7e_en?filename=DV%20correcting%20act_final%20update_06.08.xlsx" -o "$D/taxud/dv_correcting_act_2026-08-06.xlsx"
 curl -sSL "https://taxation-customs.ec.europa.eu/document/download/9877523c-2a02-4926-a211-aefae7cf6d0d_en?filename=CBAM%20Benchmarks_20260206.xlsx" -o "$D/taxud/cbam_benchmarks_20260206.xlsx"
+# The Commission's page with the quarterly certificate prices
+curl -sSL "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en" -o "$D/taxud/price_page.html"
 # Eurostat Comext, DS-045409: EU imports from Egypt, 2025, value in euros and quantity in 100 kg, every product code
 curl -sSL "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=A&reporter=EU&partner=EG&flow=1&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG&time=2025" -o "$D/comext/eg_2025.json"
 ls -l "$D" "$D/taxud" "$D/comext"
