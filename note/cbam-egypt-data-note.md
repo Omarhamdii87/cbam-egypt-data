@@ -2,7 +2,7 @@
 
 Data note. Version 2026-11-29.
 
-Omar Hamdy. ORCID 0009-0007-6613-8968. omarhamdy.com
+Omar Hamdy. Independent researcher, Cairo. ORCID 0009-0007-6613-8968. omarhamdy.com
 
 Dataset: https://doi.org/10.5281/zenodo.23898571 (all versions). Code and checks: https://github.com/Omarhamdii87/cbam-egypt-data. Licence: data CC BY 4.0, code MIT.
 
