@@ -15,7 +15,7 @@ Units: tCO2e per tonne of good for default values and benchmarks; certificates p
 | `heading` | The four-digit heading and its description, where the line sits below one |
 | `default_table_used` | `Egypt` or `Other countries and territories` (the fallback table) |
 | `egypt_specific` | True where the figure comes from the Egypt table |
-| `direct_tco2e_per_t`, `indirect_tco2e_per_t`, `total_tco2e_per_t` | Default values as published. The certificate count uses the total |
+| `direct_tco2e_per_t`, `indirect_tco2e_per_t`, `total_tco2e_per_t` | Default values as published. The certificate calculation uses the total |
 | `other_countries_total_tco2e_per_t` | The fallback table's total for the same code |
 | `markup_2026`, `markup_2027`, `markup_2028_onwards` | Mark-up as a fraction |
 | `default_with_markup_2026`, `default_with_markup_2027`, `default_with_markup_2028_onwards` | Total times one plus the mark-up |
@@ -23,12 +23,12 @@ Units: tCO2e per tonne of good for default values and benchmarks; certificates p
 | `eu_imports_from_egypt_2025_eur`, `eu_imports_from_egypt_2025_tonnes` | EU imports from Egypt in 2025 for the code (Comext DS-045409). Blank for TARIC lines |
 | `comext_code` | The Comext product code the trade figure was read from |
 | `trade_note` | Note on the trade figure |
-| `page` | Address of the line's page on the web version, where one exists |
+| `page` | Address of the line's page on the web version, where one exists. The web version follows its own data date: after Eurostat's revision, 7214 30 00 is above the page threshold and has no page yet |
 | `fallback_minus_egypt` | Fallback total minus Egypt total, for lines with an Egypt-specific default |
 | `benchmark_b_2026_27_min`, `benchmark_b_2026_27_max` | Lowest and highest Column B benchmark across the CN8 goods under the line, production years 2026 and 2027 |
 | `benchmark_b_2028_30_min`, `benchmark_b_2028_30_max` | The same for production years 2028 to 2030 |
 | `benchmark_status` | `one value` where every CN8 good under the line has the same benchmark, else `varies by CN8`. For a heading, the range is read across every CN8 row under it, including goods that have a line of their own (7610 90 is the one case) |
-| `certificates_per_t_2026_min`, `certificates_per_t_2026_max` | Certificates per tonne on the default for 2026, at the highest and the lowest benchmark under the line |
+| `certificates_per_t_2026_min`, `certificates_per_t_2026_max` | Certificates per tonne using the default for 2026, at the highest and the lowest benchmark under the line |
 
 ## cbam-benchmarks-ir-2025-2620.csv (570 rows)
 
@@ -56,7 +56,7 @@ A cell can hold several figures separated by semicolons. A letter in brackets is
 | `benchmark_b_2026_27`, `benchmark_b_2028_30` | Column B benchmark for the good and that route, by period |
 | `benchmark_rule` | How the benchmark was chosen: by route, or one figure that does not depend on the route |
 | `eu_imports_from_egypt_2025_eur`, `eu_imports_from_egypt_2025_tonnes` | EU imports from Egypt in 2025 for the good. Blank for TARIC rows |
-| `certificates_per_t_2026` to `certificates_per_t_2034` | Certificates per tonne on the default, by import year. Exact to six decimals |
+| `certificates_per_t_2026` to `certificates_per_t_2034` | Certificates per tonne using the default, by import year. Exact to six decimals |
 | `benchmark_basis_2026`, `benchmark_basis_2027`, `benchmark_basis_2031` | `in force`; `in force, update foreseen` (2027 to 2030); `carried forward` (2031 to 2034) |
 | `eur_per_t_2026_at_Q1_price`, `eur_per_t_2026_at_Q2_price`, `eur_per_t_2026_at_Q3_price` | Certificates per tonne for 2026 times the certificate price published for that quarter (EUR 75.36, 75.28, 82.32) |
 | `markup_share_of_2026_certificates` | Share of the 2026 certificates that exists only because of the mark-up |
@@ -72,7 +72,7 @@ A cell can hold several figures separated by semicolons. A letter in brackets is
 | `cn8_goods_assigned_to_one_default_line` | Count, euros and tonnes of the 231 goods of the cost table |
 | `certificates`, `certificates_from_markup` | Totals of the cost table by year, and the part that exists only because of the mark-up |
 | `by_sector` | The same by sector, with the number of goods, euros and tonnes |
-| `cn8_goods_split_only_at_taric_level` | The three CN8 goods whose default lines exist only at TARIC level, with the lowest and highest count for each year |
+| `cn8_goods_split_only_at_taric_level` | The three CN8 goods whose default lines exist only at TARIC level, with the lowest and highest number of certificates for each year |
 | `total_range_with_taric_goods` | Lowest and highest total by year once those three goods are added |
 | `all_cn8_goods_with_imports` | Count, euros and tonnes of all 234 goods |
 | `certificate_prices_2026_eur` | The three certificate prices published for 2026 |
@@ -80,7 +80,7 @@ A cell can hold several figures separated by semicolons. A letter in brackets is
 
 ## Header of cbam-cn-codes-egypt-2026.json
 
-`dataset`, `version`, `retrieved`, `trade_year`, `comext_dataset_updated`: what the file is and when its sources were read. `sources`: the numbered sources (S1 to S12) that the lines refer to. `markup_schedule`, `cbam_factor`, `cross_sectoral_correction_factor`, `certificate_prices_2026_eur`: the terms of the count. `route_codes`, `route_note`: the meaning of the route indicators. `egypt_exports_flag_rule`, `units`, `excluded`, `page_threshold_eur`: notes on the trade flag, units, what is left out, and when a line has a page on the web version. `counts`: number of lines, of Egypt-specific defaults, of lines with 2025 imports and of lines with a page. `licence`, `licence_url`, `compiled_by`. `codes`: the 260 lines.
+`dataset`, `version`, `retrieved`, `trade_year`, `comext_dataset_updated`: what the file is and when its sources were read. `sources`: the numbered sources (S1 to S12) that the lines refer to. `markup_schedule`, `cbam_factor`, `cross_sectoral_correction_factor`, `certificate_prices_2026_eur`: the terms of the calculation. `route_codes`, `route_note`: the meaning of the route indicators. `egypt_exports_flag_rule`, `units`, `excluded`, `page_threshold_eur`: notes on the trade flag, units, what is left out, and when a line has a page on the web version. `counts`: number of lines, of Egypt-specific defaults, of lines with 2025 imports and of lines with a page. `licence`, `licence_url`, `compiled_by`. `codes`: the 260 lines.
 
 ## comext-ds-045409-eg-2025-extract.csv
 

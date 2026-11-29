@@ -4,7 +4,7 @@
 
 # cbam-egypt-data
 
-CBAM product codes, EU default values and benchmarks for Egypt, with 2025 EU imports from Egypt and a cost-per-tonne table at CN 8-digit level. The certificate formula ships as a small tested Python module, and every figure can be checked against its source with one script.
+CBAM product codes, EU default values and benchmarks for Egypt, with 2025 EU imports from Egypt and a cost-per-tonne table at CN 8-digit level. The certificate formula ships as a small tested Python module, and every figure taken from a source can be checked against it, and every derived figure recomputed, with one script.
 
 - DOI for all versions: https://doi.org/10.5281/zenodo.23898571
 - Data note: `note/cbam-egypt-data-note.md` (PDF beside it)
@@ -60,18 +60,19 @@ C.basis(2027)                              # 'in force, update foreseen'
 ## Check it yourself
     python3 -m unittest discover -s tests          # 26 tests
     python3 scripts/validate.py                    # every figure, offline
-    scripts/fetch_sources.sh sources               # download the Official Journal texts, the Commission workbooks and Comext
+    scripts/fetch_sources.sh sources               # download the Official Journal texts, the Commission's workbooks and price page, and Comext
     python3 scripts/validate.py --sources sources  # the same checks, back to the sources (needs lxml and openpyxl)
+    python3 scripts/plant_faults.py --sources sources  # plants 27 wrong figures and expects each to be caught
 
 ## What it is
 One row for each of the 260 CN or TARIC lines in the EU Carbon Border Adjustment Mechanism (CBAM) default value tables, covering cement, iron and steel, aluminium, fertilisers and hydrogen. For each line:
 - the official description, sector and aggregated goods category;
 - the default value that applies to goods from Egypt (direct, indirect and total, tCO2e per tonne), and whether it comes from the Egypt table or the "Other countries and territories" table;
 - the production route, where the default depends on it;
-- the Column B benchmark and the certificates per tonne on the default;
+- the Column B benchmark and the certificates per tonne using the default;
 - EU imports from Egypt in 2025 (tonnes and EUR), from Eurostat Comext.
 
-61 lines have an Egypt-specific default; 119 lines had EU imports from Egypt in 2025. The lines sit at four code levels (165 CN8, 63 HS6, 27 HS4 and 5 TARIC), so compare or add up within a level, or use the CN8 cost table, where each good appears once.
+61 lines have an Egypt-specific default; 119 lines had EU imports from Egypt in 2025. The lines sit at four code levels (165 CN8, 63 HS6, 27 HS4 and 5 TARIC), so compare or sum within one level only, or use the CN8 cost table, where each good appears once.
 
 ## Sources
 - Default values: Commission Implementing Regulation (EU) 2025/2621, Annex I, as replaced by Implementing Regulation (EU) 2026/1740 of 20 July 2026 (OJ, 31 July 2026; applies from 1 January 2026).
@@ -84,19 +85,19 @@ One row for each of the 260 CN or TARIC lines in the EU Carbon Border Adjustment
 All sources were read on 29 November 2026 from the EU Publications Office, the DG TAXUD website and the Eurostat API.
 
 ## Notes
-- Emission figures and benchmarks are the published ones. Nothing was estimated; blanks are left blank. Years after the latest published benchmark carry it forward and say so.
-- Totals are as published in the regulation. Direct plus indirect can differ from the total by rounding (for example urea, 3102 10 19: 1.32 plus 0.08, total 1.39). The certificate count uses the total. For iron and steel, aluminium and hydrogen the total is the direct figure; only agglomerated iron ore (2601 12 00) carries an indirect figure there.
-- Trade figures are at CN 8-digit level. The five TARIC (10-digit) lines have blank trade, because Comext does not publish below CN8. Three CN8 goods with 2025 imports sit above such lines (cement clinker 2523 10 00 is the large one); the summary gives their certificates as a range.
+- Emission figures and benchmarks are the published ones. Nothing was estimated; blanks are left blank. For years after the latest published benchmark, that benchmark is carried forward and flagged.
+- Totals are as published in the regulation. Direct plus indirect can differ from the total by rounding (for example urea, 3102 10 19: 1.32 plus 0.08, total 1.39). The certificate calculation uses the total. For iron and steel, aluminium and hydrogen the total is the direct figure; only agglomerated iron ore (2601 12 00) carries an indirect figure there.
+- Trade figures are at CN 8-digit level. The 5 TARIC (10-digit) lines have blank trade, because Comext does not publish below CN8. Three CN8 goods with 2025 imports sit above such lines (cement clinker 2523 10 00 is the large one); the summary gives their certificates as a range.
 - Comext headings include small residual lines that are not given at CN8 (EUR 389 across the headings used here).
-- The cost table assumes that 2025 volumes repeat and that every tonne is declared on the default. A declarant may use verified actual emissions instead, and an importer whose imports of iron and steel, aluminium, fertilisers and cement stay within 50 tonnes in a calendar year is exempt. Per tonne it is the most certificates a declarant needs to surrender under the rules in force on 29 November 2026, penalties aside. It is no forecast.
+- The cost table assumes that 2025 volumes repeat and that every tonne is declared using the default value. A declarant may use verified actual emissions instead, and an importer whose imports of iron and steel, aluminium, fertilisers and cement do not exceed 50 tonnes in a calendar year is exempt. Per tonne it is the maximum number of certificates a declarant needs to surrender under the rules in force on 29 November 2026, penalties aside. It is not a forecast.
 - Electricity is excluded: the regulation's electricity figures are IEA data under a non-commercial licence and are not republished here, and Comext records no EU imports of electricity from Egypt in 2025.
 - This is a compilation of published figures for information. It is not legal or tax advice for any shipment. Check the 8-digit code with your customs broker.
 
 ## Licence and credit
-Data and compilation: CC BY 4.0 (`LICENSE-DATA`). Code in `cbam_egypt/`, `scripts/` and `tests/`: MIT (`LICENSE`). Cite as: Omar Hamdy, "CBAM product codes and EU default values for Egypt, with 2025 EU imports from Egypt", version 2026-11-29, Zenodo, https://doi.org/10.5281/zenodo.23898571. Web version: omarhamdy.com/guides/cbam-egypt-exporters/codes/. Underlying EU and Eurostat data follow their own reuse terms (Commission Decision 2011/833/EU; Eurostat copyright notice).
+Data and compilation: CC BY 4.0 (`LICENSE-DATA`). Code in `cbam_egypt/`, `scripts/` and `tests/`: MIT (`LICENSE`). Cite as: Omar Hamdy, "CBAM product codes and EU default values for Egypt, with 2025 EU imports from Egypt", version 2026-11-29, Zenodo, https://doi.org/10.5281/zenodo.23898571. Web version of the lines with the most trade: omarhamdy.com/guides/cbam-egypt-exporters/codes/ (it may lag behind this version). Underlying EU and Eurostat data follow their own reuse terms (Commission Decision 2011/833/EU; Eurostat copyright notice).
 
-Compiled by Omar Hamdy (ORCID 0009-0007-6613-8968), omarhamdy.com. The data note states how AI tools were used.
+Compiled by Omar Hamdy (ORCID 0009-0007-6613-8968), omarhamdy.com. Generative AI (Anthropic's Claude models) read the legal sources, wrote the code, drafted the text and ran the checks; the data note states who did what and how the figures are checked.
 
-Views are the author's own and do not represent any institution.
+The views expressed are the author's own and do not represent any institution.
 
 Source data: © European Union. EU legal texts and the Commission's Excel files, reuse authorised under Commission Decision 2011/833/EU. Eurostat Comext, reuse with acknowledgement of the source under Eurostat's copyright notice.
