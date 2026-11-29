@@ -1,0 +1,68 @@
+row_no,sector,code_raw,code_digits,description,direct_raw,indirect_raw,total_raw,route_raw,direct,indirect,total
+1,Cement,2507008080,2507008080,Calcined clay,-,-,-,,,,
+2,Cement,2523100010,2523100010,White clinker,"1,290","0,040","1,330",(B),1.290,0.040,1.330
+3,Cement,2523100090,2523100090,Other clinker including grey clinker,"1,240","0,030","1,270",(A),1.240,0.030,1.270
+4,Cement,2523 21 00,25232100,White Portland cement,"1,250","0,130","1,390",,1.250,0.130,1.390
+5,Cement,2523 29 00,25232900,Grey Portland cement,"1,240","0,050","1,290",,1.240,0.050,1.290
+6,Cement,2523 30 00,25233000,Aluminous cement,-,-,-,,,,
+7,Cement,2523900010,2523900010,White hydraulic cement,"1,300","0,160","1,450",(B),1.300,0.160,1.450
+8,Cement,2523900090,2523900090,Other hydraulic cements including grey hydraulic cements,"1,180","0,060","1,240",(A),1.180,0.060,1.240
+9,Fertilisers,2808 00 00,28080000,Nitric acid; sulphonitric acids,"2,460","0,030","2,490",,2.460,0.030,2.490
+10,Fertilisers,2814 10 00,28141000,Anhydrous ammonia,"1,960","0,100","2,050",,1.960,0.100,2.050
+11,Fertilisers,2814 20 00,28142000,Ammonia in aqueous solution,"0,590","0,030","0,620",,0.590,0.030,0.620
+12,Fertilisers,2834 21 00,28342100,Nitrate of potassium,"1,990","0,050","2,040",,1.990,0.050,2.040
+13,Fertilisers,3102,3102,"Mineral or chemical fertilizers, nitrogenous",see below,see below,see below,,,,
+14,Fertilisers,3102 10 12,31021012,"Urea in aqueous solution, containing >45% nitrogen in relation to the weight of the dry product and containing =>31,8 % but <=33,2 % by weight of urea (excl. that in packages with a gross weight of <= 10 kg)","0,440","0,020","0,460",,0.440,0.020,0.460
+15,Fertilisers,3102 10 15,31021015,"Urea in aqueous solution, containing >45% nitrogen in relation to the weight of the dry product and containing >33,2 % but <=55% by weight of urea (excl. that in packages with a gross weight of <= 10 kg)","0,720","0,020","0,750",,0.720,0.020,0.750
+16,Fertilisers,3102 10 19,31021019,"Urea, whether or not in aqueous solution, containing >45% nitrogen in relation to the weight of the dry product (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg, or in aqueous solution containing =>31,8 % but <=55% by weight of urea)","1,320","0,080","1,390",,1.320,0.080,1.390
+17,Fertilisers,3102 10 90,31021090,"Urea, whether or not in aqueous solution, containing <= 45 % by weight of nitrogen on the dry anhydrous product (excl. goods of this chapter in tablets or similar forms or in packages of a gross weight of <= 10 kg)","1,290","0,070","1,360",,1.290,0.070,1.360
+18,Fertilisers,3102 21 00,31022100,"Ammonium sulphate (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","0,570","0,060","0,630",,0.570,0.060,0.630
+19,Fertilisers,3102 29 00,31022900,Double salts and mixtures of ammonium sulphate and ammonium nitrate,"1,280","0,060","1,340",,1.280,0.060,1.340
+20,Fertilisers,3102 30 10,31023010,Ammonium nitrate in aqueous solution (excl. that in packages with a gross weight of <= 10 kg),"1,510","0,050","1,560",,1.510,0.050,1.560
+21,Fertilisers,3102 30 90,31023090,"Ammonium nitrate (excl. that in aqueous solution, in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","2,320","0,080","2,390",,2.320,0.080,2.390
+22,Fertilisers,3102 40 10,31024010,"Mixtures of ammonium nitrate with calcium carbonate or other inorganic non-fertilising substances, for use as fertilisers, containing <= 28 % nitrogen by weight (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","1,980","0,070","2,050",,1.980,0.070,2.050
+23,Fertilisers,3102 40 90,31024090,"Mixtures of ammonium nitrate with calcium carbonate or other inorganic non-fertilising substances, for use as fertilisers, containing > 28 % nitrogen by weight (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","1,980","0,070","2,050",,1.980,0.070,2.050
+24,Fertilisers,3102 50 00,31025000,"Sodium nitrate (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","3,840","0,050","3,890",,3.840,0.050,3.890
+25,Fertilisers,3102 60 00,31026000,"Double salts and mixtures of calcium nitrate and ammonium nitrate (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","1,940","0,070","2,010",,1.940,0.070,2.010
+26,Fertilisers,3102 80 00,31028000,Mixtures of urea and ammonium nitrate in aqueous or ammoniacal solution (excl. those in packages with a gross weight of <= 10 kg),"1,450","0,060","1,510",,1.450,0.060,1.510
+27,Fertilisers,3102 90 00,31029000,Mineral or chemical nitrogen fertilisers (excl. urea; ammonium sulphate; ammonium nitrate; sodium nitrate; double salts and mixtures of ammonium nitrate with ammonium sulphate or calcium; mixtures of urea and ammonium nitrate in aqueous or ammoniacal solution; mixtures of ammonium nitrate and calcium carbonate or other non-fertilising inorganic elements; in tablets or similar in packages <= 10 kg),"1,490","0,070","1,560",,1.490,0.070,1.560
+28,Fertilisers,3105,3105,"Mineral or chemical fertilisers containing two or three of the fertilising elements nitrogen, phosphorus and potassium",see below,see below,see below,,,,
+29,Fertilisers,3105 10 00,31051000,"Mineral or chemical fertilisers of animal or vegetable origin, in tablets or similar forms, or in packages with a gross weight of <= 10 kg","0,740","0,060","0,800",,0.740,0.060,0.800
+30,Fertilisers,3105 20 10,31052010,"Mineral or chemical fertilisers containing phosphorus and potassium, with a nitrogen content > 10 % by weight on the dry anhydrous product (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","0,970","0,070","1,040",,0.970,0.070,1.040
+31,Fertilisers,3105 20 90,31052090,"Mineral or chemical fertilisers containing nitrogen, phosphorus and potassium, with a nitrogen content <= 10 % by weight on the dry anhydrous product (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","0,660","0,050","0,710",,0.660,0.050,0.710
+32,Fertilisers,3105 30 00,31053000,"Diammonium hydrogenorthophosphate ""diammonium phosphate"" (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","0,460","0,040","0,500",,0.460,0.040,0.500
+33,Fertilisers,3105 40 00,31054000,"Ammonium dihydrogenorthophosphate ""monoammonium phosphate"", whether or not mixed with diammonium hydrogenorthophosphate ""diammonium phosphate"" (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","0,290","0,040","0,330",,0.290,0.040,0.330
+34,Fertilisers,3105 51 00,31055100,Other mineral or chemical fertilisers containing the two fertilising elements nitrogen and phosphorus (nitrates and phosphates),"1,340","0,090","1,430",,1.340,0.090,1.430
+35,Fertilisers,3105 59 00,31055900,Other mineral or chemical fertilisers containing the two fertilising elements nitrogen and phosphorus (excl. nitrates and phosphates),"0,530","0,080","0,620",,0.530,0.080,0.620
+36,Fertilisers,3105 90 20,31059020,"Mineral or chemical fertilisers containing the two fertilising elements nitrogen and potassium, or one principal fertilising substance only, incl. mixtures of animal or vegetable fertilisers with chemical or mineral fertilisers, containing > 10 % nitrogen by weight (excl. in tablets or similar forms, or in packages with a gross weight of <= 10 kg)","1,310","0,050","1,360",,1.310,0.050,1.360
+37,Fertilisers,3105 90 80,31059080,"Mineral or chemical fertilisers containing the two fertilising elements nitrogen and potassium, or one main fertilising element, incl. mixtures of animal or vegetable fertilisers with chemical or mineral fertilisers, not containing nitrogen or with a nitrogen content, by weight, of <= 10 % (excl. in tablets or similar forms or in packages of a gross weight of <= 10 kg)","0,670","0,040","0,710",,0.670,0.040,0.710
+38,Aluminium,7601,7601,Unwrought aluminium,"1,870",N/A,"1,870",(K),1.870,,1.870
+39,Aluminium,7603,7603,Aluminium powders and flakes,"2,698",N/A,"2,698",(K),2.698,,2.698
+40,Aluminium,7604 10 10,76041010,Bars and rods,"2,997",N/A,"2,997",(K),2.997,,2.997
+41,Aluminium,7604 10 90,76041090,Profiles,"3,025",N/A,"3,025",(K),3.025,,3.025
+42,Aluminium,7604 21 00,76042100,Hollow profiles,"3,025",N/A,"3,025",(K),3.025,,3.025
+43,Aluminium,7604 29 10,76042910,Bars and rods,"2,997",N/A,"2,997",(K),2.997,,2.997
+44,Aluminium,7604 29 90,76042990,Profiles,"3,025",N/A,"3,025",(K),3.025,,3.025
+45,Aluminium,7605,7605,Aluminium wire,"2,997",N/A,"2,997",(K),2.997,,2.997
+46,Aluminium,7606,7606,"Aluminium plates, sheets and strip, of a thickness exceeding 0,2 mm","3,624",N/A,"3,624",(K),3.624,,3.624
+47,Aluminium,7607,7607,"Aluminium foil (whether or not printed or backed with paper, paperboard, plastics or similar backing materials) of a thickness (excluding any backing) not exceeding 0,2 mm","3,624",N/A,"3,624",(K),3.624,,3.624
+48,Aluminium,7608,7608,Aluminium tubes and pipes,"3,025",N/A,"3,025",(K),3.025,,3.025
+49,Aluminium,7609 00 00,76090000,"Aluminium tube or pipe fittings (for example, couplings, elbows, sleeves)","3,025",N/A,"3,025",(K),3.025,,3.025
+50,Aluminium,7610 10 00,76101000,"Doors, windows and their frames and thresholds for doors","3,025",N/A,"3,025",(K),3.025,,3.025
+51,Aluminium,7610 90,761090,Other,"3,025",N/A,"3,025",(K),3.025,,3.025
+52,Aluminium,7610 90 10,76109010,"Bridges and bridge-sections, towers and lattice masts","3,025",N/A,"3,025",(K),3.025,,3.025
+53,Aluminium,7610 90 90,76109090,Other,"3,025",N/A,"3,025",(K),3.025,,3.025
+54,Aluminium,7611 00 00,76110000,"Aluminium reservoirs, tanks, vats and similar containers, for any material (other than compressed or liquefied gas), of a capacity exceeding 300 litres, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment","3,624",N/A,"3,624",(K),3.624,,3.624
+55,Aluminium,7612,7612,"Aluminium casks, drums, cans, boxes and similar containers (including rigid or collapsible tubular containers), for any material (other than compressed or liquefied gas), of a capacity not exceeding 300 litres, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment","3,624",N/A,"3,624",(K),3.624,,3.624
+56,Aluminium,7613 00 00,76130000,Aluminium containers for compressed or liquefied gas,"3,624",N/A,"3,624",(K),3.624,,3.624
+57,Aluminium,7614,7614,"Stranded wire, cables, plaited bands and the like, of aluminium, not electrically insulated","2,997",N/A,"2,997",(K),2.997,,2.997
+58,Aluminium,7616 10 00,76161000,"Nails, tacks, staples (other than those of heading 8305), screws, bolts, nuts, screw hooks, rivets, cotters, cotter pins, washers and similar articles","3,624",N/A,"3,624",(K),3.624,,3.624
+59,Aluminium,7616 91 00,76169100,"Cloth, grill, netting and fencing, of aluminium wire","3,624",N/A,"3,624",(K),3.624,,3.624
+60,Aluminium,7616 99 10,76169910,Cast,"2,698",N/A,"2,698",(K),2.698,,2.698
+61,Aluminium,7616 99 90,76169990,Other,"3,624",N/A,"3,624",(K),3.624,,3.624
+62,Hydrogen,2804 10 00,28041000,Hydrogen,"10,820",N/A,"10,820",,10.820,,10.820
+63,Iron and steel,7202 11,720211,"Ferro-manganese, containing by weight > 2 % of carbon","1,690",N/A,"1,690",,1.690,,1.690
+64,Iron and steel,7202 19,720219,"Ferro-manganese, containing by weight <= 2 % carbon",-,N/A,-,,,,
+65,Iron and steel,7202 41,720241,"Ferro-chromium, containing by weight > 4 % of carbon","2,350",N/A,"2,350",,2.350,,2.350
+66,Iron and steel,7202 49,720249,"Ferro-chromium, containing by weight <= 4 % of carbon",-,N/A,-,,,,
+67,Iron and steel,7202 60 00,72026000,Ferro-nickel,"3,480",N/A,"3,480",,3.480,,3.480
