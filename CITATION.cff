@@ -15,6 +15,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23898572
     description: "Zenodo, version 2026-11-02"
+  - type: doi
+    value: 10.5281/zenodo.24664141
+    description: "Zenodo, version 2026-11-29"
   - type: url
     value: "https://omarhamdy.com/guides/cbam-egypt-exporters/codes/"
     description: "Web version"
