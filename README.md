@@ -9,7 +9,9 @@ CBAM product codes, EU default values and benchmarks for Egypt, with 2025 EU imp
 - DOI for all versions: https://doi.org/10.5281/zenodo.23898571
 - Data note: `note/cbam-egypt-data-note.md` (PDF beside it)
 - Web version: https://omarhamdy.com/guides/cbam-egypt-exporters/codes/
-- Calculator: https://omarhamdy.com/guides/cbam-egypt-exporters/
+- [Try the calculator](https://omarhamdy.com/cbam-calculator/) or [read the exporter guide](https://omarhamdy.com/guides/cbam-egypt-exporters/).
+- [Ask a question or share a worked example](https://github.com/Omarhamdii87/cbam-egypt-data/discussions). Use a product code, year and fictional weight. Keep company records private.
+- [Check a 100-tonne example](https://github.com/Omarhamdii87/cbam-egypt-data/discussions/5) against the published total and the rounded components.
 
 Version 2026-11-29. Changes since the first release: `CHANGELOG.md`. Checks and how to repeat them: `VALIDATION.md`.
 
