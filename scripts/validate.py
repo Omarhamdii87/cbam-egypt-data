@@ -387,6 +387,7 @@ for r in rows:
              ("markup_2026", mk["2026"]), ("markup_2027", mk["2027"]), ("markup_2028_onwards", mk["2028_onwards"]),
              ("default_with_markup_2026", dm["2026"]), ("default_with_markup_2027", dm["2027"]), ("default_with_markup_2028_onwards", dm["2028_onwards"]),
              ("production_route", (c.get("production_route") or {}).get("code") or ""),
+             ("comext_code", t.get("comext_code")),
              ("eu_imports_from_egypt_2025_eur", t["eur"] if t.get("comext_code") else None), ("eu_imports_from_egypt_2025_tonnes", t["tonnes"] if t.get("comext_code") else None),
              ("fallback_minus_egypt", c.get("fallback_minus_egypt_tco2e_per_t")),
              ("benchmark_b_2026_27_min", b["production_years_2026_27"]["min"]), ("benchmark_b_2026_27_max", b["production_years_2026_27"]["max"]),

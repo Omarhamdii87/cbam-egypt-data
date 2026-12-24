@@ -27,7 +27,8 @@ Version 2026-11-29. Changes since the first release: `CHANGELOG.md`. Checks and 
 | `cbam_egypt/` | The certificate formula (no dependencies, Python 3.9 or later). |
 | `scripts/` | Download the sources, read the Official Journal tables, build the derived files, check everything. |
 | `validation/` | The two default value tables as read from the Official Journal. |
-| `tests/` | 26 unit tests. |
+| `tests/` | 29 unit tests. |
+| `tools/plantfault/` | Plants random wrong figures in a copy of any CSV or JSON data and counts how many your own check notices. Works on any project. |
 
 ## Coverage
 - [I Turned the EU's Carbon Border Rules Into Code. Per Tonne, 2026 Is the Cheapest Year](https://hackernoon.com/i-turned-the-eus-carbon-border-rules-into-code-per-tonne-2026-is-the-cheapest-year), HackerNoon, 7 December 2026. Plain-language walkthrough of the certificate formula, the 2026 to 2034 schedule and the worked numbers from this repository.

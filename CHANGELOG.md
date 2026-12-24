@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased
+
+- `tools/plantfault/`: a small script that plants random wrong figures in a copy of a dataset and counts how many a check notices, with the result for this repository.
+- `scripts/validate.py`: check 5 now reads the column `comext_code` too. `plantfault` found that no check did. No figure in the data changed.
+- 3 new tests (29 in all).
+
 ## 2026-11-29
 
 Reason for the release: a review of the 2 November release asked for the benchmark side of the formula to be traceable, for the trade join to be reproducible by script, and for a cost table at CN 8-digit level. No default value changed.
