@@ -4,7 +4,7 @@ Every figure in `data/` was checked against its source on 29 November 2026. This
 
 ## Repeat it
 
-    python3 -m unittest discover -s tests          # 26 tests on the module and the cost table
+    python3 -m unittest discover -s tests          # 29 tests: the module, the cost table and plantfault
     python3 scripts/validate.py                    # 17 checks on the files, offline
     scripts/fetch_sources.sh sources               # the Official Journal texts, the Commission's workbooks and price page, Comext
     python3 scripts/validate.py --sources sources  # 28 checks, back to the sources (needs lxml and openpyxl)
