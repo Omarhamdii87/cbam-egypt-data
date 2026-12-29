@@ -4,11 +4,11 @@ Every figure in `data/` was checked against its source on 29 November 2026. This
 
 ## Repeat it
 
-    python3 -m unittest discover -s tests          # 29 tests: the module, the cost table and plantfault
+    python3 -m unittest discover -s tests          # the module, cost table and test tools
     python3 scripts/validate.py                    # 17 checks on the files, offline
     scripts/fetch_sources.sh sources               # the Official Journal texts, the Commission's workbooks and price page, Comext
-    python3 scripts/validate.py --sources sources  # 28 checks, back to the sources (needs lxml and openpyxl)
-    python3 scripts/plant_faults.py --sources sources  # plants 27 wrong figures, one at a time, and expects each to be caught
+    python3 scripts/validate.py --sources sources  # compare the sources (needs lxml and openpyxl)
+    python3 scripts/plant_faults.py --sources sources  # 22 data tests and up to five source tests
 
 `validate.py` writes the certificate arithmetic out again and does not call the module, so the two can be compared.
 
@@ -29,7 +29,19 @@ A second implementation, written from the legal texts and the raw Comext respons
 
 Each check added on 29 November 2026 was tried against a fault: one figure was changed in a copy of the data or of a source, 27 changes in all, and the script failed on the right check every time (`scripts/plant_faults.py`).
 
-Eurostat revises its figures. When the download carries a later update than this release, `validate.py` says how many products differ as a note and does not fail: a release keeps the figures of its own date.
+### When Eurostat updates the download
+
+Check the `updated` field in the Eurostat file against `comext_dataset_updated` in the release. This release used the update of 13 November 2026. With a newer download, `validate.py` reports differences in a note. It keeps the release figures.
+
+`plant_faults.py` checks the unchanged files first. With the matching download, it changes one trade figure in a copy and requires check 7a to catch it. With a newer download, it checks for the note and skips only that change. The four other source tests still run.
+
+| Exit | Result |
+|---|---|
+| 0 | All requested changes were caught. Expect 22 offline or 27 with matching sources. |
+| 1 | A check failed, a change slipped through, the validator stopped unexpectedly or the inputs were invalid. |
+| 2 | The Eurostat download was newer. All 26 available changes were caught and one was skipped. |
+
+To repeat all 27, use an original download matching the release timestamp. Keep its date intact. An older file or a missing or invalid timestamp fails the source run.
 
 The two rules of Annex point 5.1 never pull apart here: no steel row of the benchmark table holds both carbon steel and alloy steel figures, and in no alloy steel row is a figure for another grade above the figure for the route the default line names.
 
