@@ -64,11 +64,13 @@ C.basis(2027)                              # 'in force, update foreseen'
 - A Commission proposal of 17 July 2026, COM(2026) 616, would slow the factor from 2028 and end free allocation in 2038 in place of 2034. It is a proposal. The module uses the Directive in force.
 
 ## Check it yourself
-    python3 -m unittest discover -s tests          # 26 tests
+    python3 -m unittest discover -s tests          # offline test suite
     python3 scripts/validate.py                    # every figure, offline
     scripts/fetch_sources.sh sources               # download the Official Journal texts, the Commission's workbooks and price page, and Comext
     python3 scripts/validate.py --sources sources  # the same checks, back to the sources (needs lxml and openpyxl)
-    python3 scripts/plant_faults.py --sources sources  # plants 27 wrong figures and expects each to be caught
+    python3 scripts/plant_faults.py --sources sources  # 22 data tests and up to five source tests
+
+For the full replay use the Eurostat download used for the release. A newer download leaves one comparison untested. The script lists both dates and returns exit code 2. See [how to read the result](VALIDATION.md#when-eurostat-updates-the-download).
 
 ## What it is
 One row for each of the 260 CN or TARIC lines in the EU Carbon Border Adjustment Mechanism (CBAM) default value tables, covering cement, iron and steel, aluminium, fertilisers and hydrogen. For each line:
@@ -104,7 +106,7 @@ Data and compilation: CC BY 4.0 (`LICENSE-DATA`). Code in `cbam_egypt/`, `script
 
 Compiled by Omar Hamdy (ORCID 0009-0007-6613-8968), omarhamdy.com.
 
-**Use of AI tools.** The author used Anthropic's Claude (Fable 5.2 and other Claude models, Claude app, 2026) to read the legal texts, the Commission's workbooks and the trade data, write all the code, draft all the text, edit the language and run the checks, among them a second, independent implementation and a fact check. The author chose the area of work, approved the scope and set the rules on sources and checks. He read the whole note and every change made to it, read the formula functions and the check lines of the validation script, and checked a sample by hand against the Official Journal, the Commission's price page and Eurostat: about thirty values, one equation and one recital. The public repository holds `scripts/validate.py`, which checks every figure taken from the sources against them and recomputes every derived figure, and `scripts/plant_faults.py`, which plants 27 wrong figures to test that script; all 27 are caught. Anyone can run both scripts. The author is responsible for the content.
+**Use of AI tools.** The author used Anthropic's Claude (Fable 5.2 and other Claude models, Claude app, 2026) to read the legal texts, the Commission's workbooks and the trade data, write the original release code, draft the original text, edit the language and run the checks, among them a second, independent implementation and a fact check. The author chose the area of work, approved the scope and set the rules on sources and checks. He read the whole note and every change made to it, read the formula functions and the check lines of the validation script, and checked a sample by hand against the Official Journal, the Commission's price page and Eurostat: about thirty values, one equation and one recital. The public repository holds `scripts/validate.py`, which checks every figure taken from the sources against them and recomputes every derived figure, and `scripts/plant_faults.py`, which tested 27 changes with the original source files. All 27 were caught on 29 November 2026. ChatGPT assisted with a later change to distinguish a newer Eurostat download from a missed test. Anyone can run both scripts. The author is responsible for the content.
 
 The views expressed are the author's own and do not represent any institution.
 
